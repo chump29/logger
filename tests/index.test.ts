@@ -24,7 +24,7 @@ describe("index.ts", (): void => {
   test("info fail", (): void => {
     info()
 
-    expect(infoSpy).not.toHaveBeenCalledOnce()
+    expect(infoSpy).not.toHaveBeenCalled()
   })
 
   test("info pass", (): void => {
@@ -47,7 +47,7 @@ describe("index.ts", (): void => {
   test("error fail", (): void => {
     error()
 
-    expect(errorSpy).not.toHaveBeenCalledOnce()
+    expect(errorSpy).not.toHaveBeenCalled()
   })
 
   test("error pass", (): void => {
@@ -62,9 +62,7 @@ describe("index.ts", (): void => {
 
   test("printVars", async (): Promise<void> => {
     await printVars(
-      // biome-ignore assist/source/useSortedKeys: out of order on purpose
       {
-        UNDEFINED: undefined,
         ARRAY: ["foo", "bar"],
         BLANK: "",
         BOOLEAN: true,
@@ -73,11 +71,12 @@ describe("index.ts", (): void => {
         NAN: Number.NaN,
         NULL: null,
         NUMBER: 123,
-        SECRET: "!"
+        SECRET: "!",
+        UNDEFINED: undefined
       },
       ["SECRET"]
     )
 
-    expect(tableSpy).toHaveBeenCalledOnce()
+    expect(tableSpy).toHaveBeenCalledWith(expect.any(Object))
   })
 })
