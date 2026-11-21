@@ -6,10 +6,10 @@ const additionalFiles = ["LICENSE", "package.json", "README.md"].toSorted((a: st
 )
 
 export default defineConfig({
+  emitDCEAnnotations: true,
   footer: "// ♡ ᓚᘏᗢ ♡",
   minify: true,
   plugins: [copy(additionalFiles)],
-  target: "browser",
   onSuccess: (): void => console.info(` 🗐  Copying ${additionalFiles.join(", ")}…`),
   unused: {
     level: "error"

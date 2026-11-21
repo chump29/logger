@@ -1,14 +1,26 @@
-// cSpell: ignore tinydate
-
 import { bgBlue, bgHex, bgRed, cyan, magenta, red, white } from "ansis"
 import { isBrowser } from "browser-or-node"
 import { default as sortKeys } from "sort-keys"
-import { default as format } from "tinydate"
 import { match } from "ts-pattern"
 
-const getDate = /*#__PURE__*/ format("{MM}/{DD}/{YYYY} @ {HH}:{mm}:{ss}.{fff}")
+const timestamp = /*#__PURE__*/ new Intl.DateTimeFormat("en-US", {
+  day: "2-digit",
+  fractionalSecondDigits: 3,
+  hour: "2-digit",
+  hourCycle: "h23",
+  minute: "2-digit",
+  month: "2-digit",
+  second: "2-digit",
+  year: "numeric"
+})
 
-const getTime = (): string => white(getDate())
+const getTimestamp = (): string => {
+  const parts = Object.fromEntries(timestamp.formatToParts(new Date()).map(({ type, value }) => [type, value]))
+
+  return white(
+    `${parts["month"]}/${parts["day"]}/${parts["year"]} @ ${parts["hour"]}:${parts["minute"]}:${parts["second"]}.${parts["fractionalSecond"]}`
+  )
+}
 
 const handleObject = (obj: object): void => {
   if (isBrowser) {
@@ -31,7 +43,7 @@ const error = (...objs: unknown[]): void => {
     return
   }
 
-  console.error(bgRed(white(" ERROR ")) + red(" [") + getTime() + red("] "))
+  console.error(bgRed(white(" ERROR ")) + red(" [") + getTimestamp() + red("] "))
 
   for (const obj of objs) {
     if (obj && typeof obj === "object") {
@@ -55,7 +67,7 @@ const info = (...objs: unknown[]): void => {
     return
   }
 
-  console.info(bgBlue(white(" INFO ")) + cyan(" [") + getTime() + cyan("] "))
+  console.info(bgBlue(white(" INFO ")) + cyan(" [") + getTimestamp() + cyan("] "))
   for (const obj of objs) {
     if (obj && typeof obj === "object") {
       console.info(cyan(" ⤵︎"), `[object ${Array.isArray(obj) ? "Array" : "Object"}]${cyan(":")}`)
