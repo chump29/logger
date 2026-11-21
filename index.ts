@@ -1,10 +1,14 @@
-import { bgBlue, bgRed, cyan, magenta, red, white } from "ansis"
+// cSpell: ignore tinydate
+
+import { bgBlue, bgHex, bgRed, cyan, magenta, red, white } from "ansis"
 import { isBrowser } from "browser-or-node"
-import { default as dayjs } from "dayjs"
 import { default as sortKeys } from "sort-keys"
+import { default as format } from "tinydate"
 import { match } from "ts-pattern"
 
-const getTime = (): string => white(dayjs().format("MM/DD/YYYY [@] HH:mm:ss.SSS"))
+const getDate = /*#__PURE__*/ format("{MM}/{DD}/{YYYY} @ {HH}:{mm}:{ss}.{fff}")
+
+const getTime = (): string => white(getDate())
 
 const handleObject = (obj: object): void => {
   if (isBrowser) {
@@ -63,6 +67,8 @@ const info = (...objs: unknown[]): void => {
   }
 }
 
+const MS_PER_SEC = 1000
+
 type NonEmpty<T> = keyof T extends never ? never : T
 
 type VarsType = Record<string, string | number | boolean | Date | string[] | undefined | null>
@@ -77,7 +83,6 @@ const printVars = async <T extends VarsType>(vars: NonEmpty<T>, redacted: (keyof
     const { colord } = await import("colord")
     const c = colord(String(varsCopy["COLOR"] ?? ""))
     if (c.isValid()) {
-      const { bgHex } = await import("ansis")
       const { extend } = await import("colord")
       const { default: namesPlugin } = await import("colord/plugins/names")
       extend([namesPlugin])
@@ -105,7 +110,7 @@ const printVars = async <T extends VarsType>(vars: NonEmpty<T>, redacted: (keyof
           )
           .when(
             (d: unknown): d is Date => d instanceof Date,
-            (date: Date): string => `${dayjs(date).unix().toString()} ${magenta.italic("(secs)")}`
+            (date: Date): string => `${Math.floor(date.getTime() / MS_PER_SEC)} ${magenta.italic("(secs)")}`
           )
           .when(
             (s: unknown): s is string[] => Array.isArray(s) && s.every((i: unknown) => typeof i === "string"),
