@@ -12,7 +12,7 @@
         "ts-pattern": "^5.9.2",
       },
       "devDependencies": {
-        "@postfmly/config": "^1.6.41",
+        "@postfmly/config": "^1.6.42",
         "bunup": "^0.16.32",
         "cve-lite-cli": "^1.42.0",
         "lcov-total": "^2.1.1",
@@ -308,7 +308,7 @@
 
     "@oxc-transform/binding-win32-x64-msvc": ["@oxc-transform/binding-win32-x64-msvc@0.93.0", "https://npm.postfmly.com/@oxc-transform/binding-win32-x64-msvc/-/binding-win32-x64-msvc-0.93.0.tgz", { "os": "win32", "cpu": "x64" }, "sha512-6QN3DEaEw3eWioWEFRgNsTvYq8czYSnpkjB2za+/WdLN0g5FzOl2ZEfNiPrBWIPnSmjUmDWtWVWcSjwY7fX5/Q=="],
 
-    "@postfmly/config": ["@postfmly/config@1.6.41", "https://npm.postfmly.com/@postfmly/config/-/config-1.6.41.tgz", { "dependencies": { "@biomejs/biome": "^2.6.8", "@types/bun": "^1.4.5", "@types/node": "^26.6.6", "cspell": "^10.5.2", "globals": "^17.14.0" }, "cpu": [ "x64", "arm64", ], "bin": { "link-configs": "bin/link-configs" } }, "sha512-IsoNPmGMfkSyJcPDb7Or7bnG6EHOgglE+hWJVrHD97L4B291Lvy7oYuXRHouDbCaHud97hLn6ywNHGLInexnyw=="],
+    "@postfmly/config": ["@postfmly/config@1.6.42", "https://npm.postfmly.com/@postfmly/config/-/config-1.6.42.tgz", { "dependencies": { "@biomejs/biome": "^2.6.8", "@types/bun": "^1.4.5", "@types/node": "^26.6.6", "cspell": "^10.5.2", "globals": "^17.14.0" }, "cpu": [ "x64", "arm64", ], "bin": { "link-configs": "bin/link-configs" } }, "sha512-Gx/9HqD0d6LQDQRpyd3SXwqm13Jj/2JYARUoeFqp6CFtaHBiYAltoR98P0a4ijSTVeJr07j+LH/DiKt51nYE2A=="],
 
     "@streetsidesoftware/unindent": ["@streetsidesoftware/unindent@1.0.1", "https://npm.postfmly.com/@streetsidesoftware/unindent/-/unindent-1.0.1.tgz", {}, "sha512-ZXfg7MT3AT9ZOq/hgzbqNc01zVPG+PFkr+kbB2OHlMcNrtvK10ZPkNgy38MqTErjNeajh4VG1sSSv5zIyjOXxg=="],
 
@@ -372,7 +372,7 @@
 
     "esprima": ["esprima@4.0.1", "https://npm.postfmly.com/esprima/-/esprima-4.0.1.tgz", { "bin": { "esparse": "./bin/esparse.js", "esvalidate": "./bin/esvalidate.js" } }, "sha512-eGuFFw7Upda+g4p+QHvnW0RyTX/SVeJBDM/gCtMARO0cLuT2HcEKnTPvhjV6aGeqrCB/sbNop0Kszm0jsaWU4A=="],
 
-    "fast-equals": ["fast-equals@6.4.0", "https://npm.postfmly.com/fast-equals/-/fast-equals-6.4.0.tgz", {}, "sha512-WueHOj7IYeH9WWwr5lZ0UaDUhG35cz7Dh2SkDMNjiinPy7Dc7CbKP+1aP5YPLjG+BQ7MA1LDxUk78exLMjDxig=="],
+    "fast-equals": ["fast-equals@6.4.1", "https://npm.postfmly.com/fast-equals/-/fast-equals-6.4.1.tgz", {}, "sha512-qHLxdeRmasP83VXLGXCyUh7D2bo2WFI/IEB+T0WSf3mwuTD2A5F+HQQmeF+UXCfuLPmqUNYcFJjwAN9JabA6+Q=="],
 
     "fdir": ["fdir@6.5.0", "https://npm.postfmly.com/fdir/-/fdir-6.5.0.tgz", { "peerDependencies": { "picomatch": "^3 || ^4" }, "optionalPeers": ["picomatch"] }, "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg=="],
 

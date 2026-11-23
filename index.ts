@@ -95,10 +95,14 @@ const printVars = async <T extends VarsType>(vars: NonEmpty<T>, redacted: (keyof
     const { colord } = await import("colord")
     const c = colord(String(varsCopy["COLOR"] ?? ""))
     if (c.isValid()) {
-      const { extend } = await import("colord")
-      const { default: namesPlugin } = await import("colord/plugins/names")
+      const [{ extend }, { default: namesPlugin }] = await Promise.all([
+        import("colord"),
+        import("colord/plugins/names")
+      ])
       extend([namesPlugin])
+
       const cHex = c.toHex()
+
       // biome-ignore lint/nursery/useAtomicUpdates: varsCopy will not change
       varsCopy["COLOR"] = `${cHex} » ${c.toName({ closest: true })} ${bgHex(cHex)("  ")}`
     }
