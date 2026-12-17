@@ -1,6 +1,6 @@
 {
   "name": "@postfmly/logger",
-  "version": "1.2.13",
+  "version": "1.2.14",
   "description": "Info/error/variable console logger",
   "keywords": [
     "info",
@@ -59,7 +59,7 @@
     "ts-pattern": "^5.9.2"
   },
   "devDependencies": {
-    "@postfmly/config": "^1.6.64",
+    "@postfmly/config": "^1.6.66",
     "bunup": "^0.16.32"
   },
   "packageManager": "bun@1.4.5",

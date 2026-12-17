@@ -46,7 +46,7 @@ const error = (...objs: unknown[]): void => {
   console.error(bgRed(white(" ERROR ")) + red(" [") + getTimestamp() + red("] "))
 
   for (const obj of objs) {
-    if (obj && typeof obj === "object") {
+    if (typeof obj === "object" && obj !== null) {
       if (obj instanceof Error) {
         console.error(red(" ⤷"), `${obj.name}: ${obj.message}`)
       }
@@ -69,10 +69,10 @@ const info = (...objs: unknown[]): void => {
 
   console.info(bgBlue(white(" INFO ")) + cyan(" [") + getTimestamp() + cyan("] "))
   for (const obj of objs) {
-    if (obj && typeof obj === "object") {
+    if (typeof obj === "object" && obj !== null) {
       console.info(cyan(" ⤵︎"), `[object ${Array.isArray(obj) ? "Array" : "Object"}]${cyan(":")}`)
 
-      handleObject(obj satisfies object)
+      handleObject(obj)
     } else {
       console.info(cyan(" ⤷"), obj)
     }
