@@ -16,7 +16,7 @@ if (Bun.env.TEST_FULL !== "true") {
   tableSpy.mockImplementation((): void => undefined)
 }
 
-mock.module("browser-or-node", (): unknown => ({
+mock.module("browser-or-node", (): { isBrowser: boolean } => ({
   isBrowser: true
 }))
 

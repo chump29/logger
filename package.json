@@ -1,6 +1,6 @@
 {
   "name": "@postfmly/logger",
-  "version": "1.2.15",
+  "version": "1.2.16",
   "description": "Info/error/variable console logger",
   "keywords": [
     "info",
@@ -39,17 +39,13 @@
     "prepare:commit": "lefthook run pre-commit",
     "scan": "bun scan:audit && bun scan:cve && bun scan:dupe",
     "scan:audit": "bun audit --production",
-    "scan:cve": "bun cve-lite --check-overrides --check-network --check-maintenance --prod-only --only-used",
+    "scan:cve": "bun cve-lite --check-overrides --check-network --check-maintenance --prod-only --only-used --fail-on low --fail-on-unknown --incomplete-policy error",
     "scan:dupe": "bun dedupe --check",
     "test": "bun test --isolate --dots --bail --check",
     "test:coverage": "bun test --isolate --dots --coverage-dir ./tests/coverage --coverage-reporter=text --coverage-reporter=lcov --bail --check",
     "test:coverage:full": "TEST_FULL=true bun test --isolate --coverage-dir ./tests/coverage --coverage-reporter=text --coverage-reporter=lcov --bail --check",
     "test:full": "TEST_FULL=true bun test --isolate --bail --check",
-    "updates": "bunx --bun npm-check-updates --dep overrides,prod,dev --cooldown 0 --install never --packageManager bun --peer"
-  },
-  "overrides": {
-    "strip-json-comments": "5.1.0",
-    "undici-types": "8.14.1"
+    "updates": "bunx --bun npm-check-updates --dep prod,dev --cooldown 0 --install never --packageManager bun --peer"
   },
   "dependencies": {
     "ansis": "^4.6.0",
@@ -59,7 +55,7 @@
     "ts-pattern": "^5.9.2"
   },
   "devDependencies": {
-    "@postfmly/config": "^1.6.73",
+    "@postfmly/config": "^1.6.83",
     "bunup": "^0.16.32"
   },
   "packageManager": "bun@1.5.0",
